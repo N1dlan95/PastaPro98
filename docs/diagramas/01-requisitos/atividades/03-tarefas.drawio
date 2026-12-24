@@ -1,0 +1,229 @@
+<mxfile host="app.diagrams.net" agent="PastaPro98">
+  <diagram id="ativ-m4-criar" name="1. Criar Tarefa (.tsk)">
+    <mxGraphModel dx="1220" dy="920" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1180" pageHeight="900" math="0" shadow="0" adaptiveColors="auto">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="pool1" value="Módulo 4 — Processo: Criar Tarefa (.tsk) com Seletor Filtrado e Histórico Automático" style="swimlane;childLayout=stackLayout;resizeParent=1;resizeParentMax=0;horizontal=1;startSize=36;horizontalStack=1;whiteSpace=wrap;html=1;fontStyle=1;fontSize=14;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="30" y="20" width="1110" height="840" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="l1_p" value="Participante (P)" style="swimlane;startSize=30;whiteSpace=wrap;html=1;fontStyle=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="pool1">
+          <mxGeometry y="36" width="370" height="804" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_start" value="" style="ellipse;html=1;shape=startState;fillColor=#000000;strokeColor=#000000;" vertex="1" parent="l1_p">
+          <mxGeometry x="170" y="45" width="30" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_a1" value="Abrir modal + Nova Tarefa (lista exibe somente membros do projeto)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="l1_p">
+          <mxGeometry x="75" y="110" width="220" height="65" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_a2" value="Preencher título, descrição, prioridade, prazo e responsáveis (N:N)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="l1_p">
+          <mxGeometry x="75" y="210" width="220" height="65" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_s1" value="S1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;fontSize=11;" vertex="1" parent="l1_p">
+          <mxGeometry x="169" y="310" width="32" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_in_p1" value="P1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;fontSize=11;" vertex="1" parent="l1_p">
+          <mxGeometry x="82" y="410" width="32" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_err" value="Corrigir prazo inválido no formulário" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" vertex="1" parent="l1_p">
+          <mxGeometry x="20" y="475" width="155" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_in_p2" value="P2" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;fontSize=11;" vertex="1" parent="l1_p">
+          <mxGeometry x="169" y="575" width="32" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_ok" value="Visualizar tarefa na Lista e na coluna PENDENTE do Kanban" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="l1_p">
+          <mxGeometry x="75" y="635" width="220" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_end" value="" style="ellipse;html=1;shape=endState;fillColor=#000000;strokeColor=#000000;" vertex="1" parent="l1_p">
+          <mxGeometry x="170" y="730" width="30" height="30" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e1p1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="l1_p" source="p1_start" target="p1_a1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e1p2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="l1_p" source="p1_a1" target="p1_a2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e1p3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="l1_p" source="p1_a2" target="p1_s1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e1p4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#b85450;" edge="1" parent="l1_p" source="p1_in_p1" target="p1_err"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e1p5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#82b366;" edge="1" parent="l1_p" source="p1_in_p2" target="p1_ok"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e1p6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="l1_p" source="p1_ok" target="p1_end"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <mxCell id="l1_s" value="Sistema — tarefaService (S)" style="swimlane;startSize=30;whiteSpace=wrap;html=1;fontStyle=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="pool1">
+          <mxGeometry x="370" y="36" width="370" height="804" as="geometry"/>
+        </mxCell>
+        <mxCell id="s1_in_s1" value="S1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;fontSize=11;" vertex="1" parent="l1_s">
+          <mxGeometry x="169" y="55" width="32" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="s1_sec" value="Confirmar JWT, participação no projeto e integridade dos responsáveis" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="l1_s">
+          <mxGeometry x="75" y="120" width="220" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="s1_d1" value="Prazo &gt;= dataCriacao?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="l1_s">
+          <mxGeometry x="115" y="215" width="140" height="75" as="geometry"/>
+        </mxCell>
+        <mxCell id="s1_err" value="Retornar HTTP 400 (Prazo anterior à criação)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" vertex="1" parent="l1_s">
+          <mxGeometry x="20" y="330" width="155" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="s1_p1" value="P1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;fontSize=11;" vertex="1" parent="l1_s">
+          <mxGeometry x="82" y="420" width="32" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="s1_b1" value="B1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;fontSize=11;" vertex="1" parent="l1_s">
+          <mxGeometry x="256" y="340" width="32" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="s1_in_s2" value="S2" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;fontSize=11;" vertex="1" parent="l1_s">
+          <mxGeometry x="169" y="510" width="32" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="s1_ok" value="Retornar HTTP 201 Created com tarefa e responsáveis" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="l1_s">
+          <mxGeometry x="75" y="575" width="220" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="s1_p2" value="P2" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;fontSize=11;" vertex="1" parent="l1_s">
+          <mxGeometry x="169" y="665" width="32" height="32" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e1s1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="l1_s" source="s1_in_s1" target="s1_sec"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e1s2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="l1_s" source="s1_sec" target="s1_d1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e1s3" value="[Não]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#b85450;" edge="1" parent="l1_s" source="s1_d1" target="s1_err"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e1s4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#b85450;" edge="1" parent="l1_s" source="s1_err" target="s1_p1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e1s5" value="[Sim]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#82b366;" edge="1" parent="l1_s" source="s1_d1" target="s1_b1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e1s6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="l1_s" source="s1_in_s2" target="s1_ok"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e1s7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#82b366;" edge="1" parent="l1_s" source="s1_ok" target="s1_p2"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <mxCell id="l1_b" value="Banco de Dados — PostgreSQL (B)" style="swimlane;startSize=30;whiteSpace=wrap;html=1;fontStyle=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="pool1">
+          <mxGeometry x="740" y="36" width="370" height="804" as="geometry"/>
+        </mxCell>
+        <mxCell id="b1_in_b1" value="B1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;fontSize=11;" vertex="1" parent="l1_b">
+          <mxGeometry x="169" y="130" width="32" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="b1_a1" value="Inserir Tarefa (status = PENDENTE)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="l1_b">
+          <mxGeometry x="75" y="195" width="220" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="b1_a2" value="Inserir vínculos em ResponsavelTarefa (PK composta)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="l1_b">
+          <mxGeometry x="75" y="285" width="220" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="b1_a3" value="Inserir HistoricoTarefa (CRIACAO) e atualizar Projeto.atualizadoEm ($transaction)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="l1_b">
+          <mxGeometry x="75" y="375" width="220" height="65" as="geometry"/>
+        </mxCell>
+        <mxCell id="b1_s2" value="S2" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;fontSize=11;" vertex="1" parent="l1_b">
+          <mxGeometry x="169" y="480" width="32" height="32" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e1b1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="l1_b" source="b1_in_b1" target="b1_a1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e1b2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="l1_b" source="b1_a1" target="b1_a2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e1b3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="l1_b" source="b1_a2" target="b1_a3"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e1b4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="l1_b" source="b1_a3" target="b1_s2"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <diagram id="ativ-m4-editar" name="2. Atualizar e Excluir Tarefa">
+    <mxGraphModel dx="1220" dy="920" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1180" pageHeight="900" math="0" shadow="0" adaptiveColors="auto">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="pool2" value="Módulo 4 — Processo: Atualizar Tarefa (Kanban/Edição) e Excluir (Apenas ADMIN)" style="swimlane;childLayout=stackLayout;resizeParent=1;resizeParentMax=0;horizontal=1;startSize=36;horizontalStack=1;whiteSpace=wrap;html=1;fontStyle=1;fontSize=14;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="30" y="20" width="1110" height="840" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="l2_p" value="Participante (P)" style="swimlane;startSize=30;whiteSpace=wrap;html=1;fontStyle=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="pool2">
+          <mxGeometry y="36" width="370" height="804" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_start" value="" style="ellipse;html=1;shape=startState;fillColor=#000000;strokeColor=#000000;" vertex="1" parent="l2_p">
+          <mxGeometry x="170" y="45" width="30" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_d0" value="Qual ação na tarefa?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="l2_p">
+          <mxGeometry x="110" y="105" width="150" height="75" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_edit" value="Mover status no Kanban ou editar campos/responsáveis" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="l2_p">
+          <mxGeometry x="20" y="220" width="155" height="65" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_del" value="Confirmar exclusão (botão visível apenas para ADMIN)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="l2_p">
+          <mxGeometry x="195" y="220" width="155" height="65" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_s1" value="S1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;fontSize=11;" vertex="1" parent="l2_p">
+          <mxGeometry x="82" y="320" width="32" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_s2" value="S2" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;fontSize=11;" vertex="1" parent="l2_p">
+          <mxGeometry x="256" y="320" width="32" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_in_p1" value="P1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;fontSize=11;" vertex="1" parent="l2_p">
+          <mxGeometry x="169" y="545" width="32" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_ok" value="Atualizar Kanban / Lista e exibir histórico atualizado" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="l2_p">
+          <mxGeometry x="75" y="610" width="220" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_end" value="" style="ellipse;html=1;shape=endState;fillColor=#000000;strokeColor=#000000;" vertex="1" parent="l2_p">
+          <mxGeometry x="170" y="710" width="30" height="30" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e2p1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="l2_p" source="p2_start" target="p2_d0"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e2p2" value="[Atualizar]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="l2_p" source="p2_d0" target="p2_edit"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e2p3" value="[Excluir]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="l2_p" source="p2_d0" target="p2_del"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e2p4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="l2_p" source="p2_edit" target="p2_s1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e2p5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="l2_p" source="p2_del" target="p2_s2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e2p6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#82b366;" edge="1" parent="l2_p" source="p2_in_p1" target="p2_ok"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e2p7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="l2_p" source="p2_ok" target="p2_end"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <mxCell id="l2_s" value="Sistema — tarefaService (S)" style="swimlane;startSize=30;whiteSpace=wrap;html=1;fontStyle=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="pool2">
+          <mxGeometry x="370" y="36" width="370" height="804" as="geometry"/>
+        </mxCell>
+        <mxCell id="s2_in_s1" value="S1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;fontSize=11;" vertex="1" parent="l2_s">
+          <mxGeometry x="82" y="55" width="32" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="s2_diff" value="Validar prazo e calcular diff (valorAnterior → valorNovo)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="l2_s">
+          <mxGeometry x="20" y="120" width="155" height="65" as="geometry"/>
+        </mxCell>
+        <mxCell id="s2_b1" value="B1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;fontSize=11;" vertex="1" parent="l2_s">
+          <mxGeometry x="82" y="225" width="32" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="s2_in_s2" value="S2" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;fontSize=11;" vertex="1" parent="l2_s">
+          <mxGeometry x="256" y="55" width="32" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="s2_dadm" value="Papel == ADMIN?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="l2_s">
+          <mxGeometry x="207" y="120" width="130" height="75" as="geometry"/>
+        </mxCell>
+        <mxCell id="s2_403" value="Retornar HTTP 403 (Defesa Backend)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" vertex="1" parent="l2_s">
+          <mxGeometry x="195" y="240" width="155" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="s2_b2" value="B2" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;fontSize=11;" vertex="1" parent="l2_s">
+          <mxGeometry x="256" y="340" width="32" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="s2_in_s3" value="S3" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;fontSize=11;" vertex="1" parent="l2_s">
+          <mxGeometry x="169" y="510" width="32" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="s2_p1" value="P1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;fontSize=11;" vertex="1" parent="l2_s">
+          <mxGeometry x="169" y="610" width="32" height="32" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e2s1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="l2_s" source="s2_in_s1" target="s2_diff"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e2s2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="l2_s" source="s2_diff" target="s2_b1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e2s3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="l2_s" source="s2_in_s2" target="s2_dadm"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e2s4" value="[Não]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#b85450;" edge="1" parent="l2_s" source="s2_dadm" target="s2_403"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e2s5" value="[Sim]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#82b366;" edge="1" parent="l2_s" source="s2_dadm" target="s2_b2"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="180" y="157"/><mxPoint x="180" y="356"/></Array></mxGeometry></mxCell>
+        <mxCell id="e2s6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#82b366;" edge="1" parent="l2_s" source="s2_in_s3" target="s2_p1"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <mxCell id="l2_b" value="Banco de Dados — PostgreSQL (B)" style="swimlane;startSize=30;whiteSpace=wrap;html=1;fontStyle=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="pool2">
+          <mxGeometry x="740" y="36" width="370" height="804" as="geometry"/>
+        </mxCell>
+        <mxCell id="b2_in_b1" value="B1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;fontSize=11;" vertex="1" parent="l2_b">
+          <mxGeometry x="169" y="110" width="32" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="b2_upd" value="Em $transaction: atualizar Tarefa + ResponsavelTarefa + gravar HistoricoTarefa" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="l2_b">
+          <mxGeometry x="75" y="175" width="220" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="b2_in_b2" value="B2" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;fontSize=11;" vertex="1" parent="l2_b">
+          <mxGeometry x="169" y="305" width="32" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="b2_del" value="Excluir Tarefa (CASCADE apaga responsáveis, comentários e histórico)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="l2_b">
+          <mxGeometry x="75" y="370" width="220" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="b2_s3" value="S3" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;fontSize=11;" vertex="1" parent="l2_b">
+          <mxGeometry x="169" y="485" width="32" height="32" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e2b1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="l2_b" source="b2_in_b1" target="b2_upd"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e2b2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="l2_b" source="b2_upd" target="b2_s3"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="325" y="210"/><mxPoint x="325" y="501"/></Array></mxGeometry></mxCell>
+        <mxCell id="e2b3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="l2_b" source="b2_in_b2" target="b2_del"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e2b4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="l2_b" source="b2_del" target="b2_s3"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

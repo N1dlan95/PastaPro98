@@ -1,0 +1,98 @@
+/* ==========================================================================
+   PastaPro98 — Design System Tokens & Utilitários Base (Windows 98 / Win 7)
+   Referência oficial: docs/DESIGN_SYSTEM.md
+   ========================================================================== */
+
+:root {
+  /* Superfícies Clássicas (Windows 98) */
+  --win-bg: #c0c0c0;
+  --win-surface: #dfdfdf;
+  --win-white: #ffffff;
+  --win-dark: #808080;
+  --win-darker: #000000;
+  --win-light: #ffffff;
+  --win-desktop: #008080; /* Azul-petróleo clássico do desktop Win98 */
+
+  /* Barras de Título e Destaque (98 + toque Win 7) */
+  --win-title-active: linear-gradient(90deg, #000080 0%, #1084d0 100%);
+  --win-title-inactive: #808080;
+  --win-selection: #000080;
+  --win-selection-text: #ffffff;
+
+  /* Status de Tarefas e Projetos */
+  --status-pendente: #808080;
+  --status-andamento: #0054e3;
+  --status-concluida: #008000;
+  --status-atrasada: #cc0000;
+
+  /* Prioridades */
+  --prio-baixa: #2b7a78;
+  --prio-media: #d97706;
+  --prio-alta: #cc0000;
+
+  /* Tipografia */
+  --font-ui: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  --font-mono: 'Courier New', Consolas, monospace;
+
+  /* Espaçamentos base */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background-color: var(--win-desktop);
+  color: var(--win-darker);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--win-selection);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   Bordas Chanfradas 3D (Utilitários Globais)
+   ========================================================================== */
+
+.win-outset {
+  background-color: var(--win-bg);
+  border: 2px solid;
+  border-color: var(--win-light) var(--win-darker) var(--win-darker) var(--win-light);
+  box-shadow: inset -1px -1px 0 var(--win-dark), inset 1px 1px 0 var(--win-surface);
+}
+
+.win-inset {
+  background-color: var(--win-white);
+  border: 2px solid;
+  border-color: var(--win-dark) var(--win-light) var(--win-light) var(--win-dark);
+  box-shadow: inset 1px 1px 0 var(--win-darker);
+}
+
+.win-mono {
+  font-family: var(--font-mono);
+}
+
+/* Foco acessível estilo pontilhado clássico */
+:focus-visible {
+  outline: 1px dotted var(--win-darker);
+  outline-offset: -3px;
+}

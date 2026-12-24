@@ -1,0 +1,82 @@
+<mxfile host="app.diagrams.net" agent="PastaPro98">
+  <diagram id="mapa-navegacao-win98" name="Mapa de Navegação - PastaPro98">
+    <mxGraphModel dx="1340" dy="960" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1280" pageHeight="900" math="0" shadow="0" adaptiveColors="auto">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="title" value="PastaPro98 — Mapa de Navegação (Rotas Next.js ↔ Metáfora de Arquivos Win98 / IDE)" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=17;fontStyle=1;fontColor=#1a1a1a;" vertex="1" parent="1">
+          <mxGeometry x="30" y="15" width="900" height="30" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="grp_pub" value="&lt;b&gt;Área Pública — src/app/(auth)/&lt;/b&gt;&lt;br/&gt;Janela Win98 Centralizada (Sem Sidebar)" style="swimlane;whiteSpace=wrap;html=1;startSize=40;fillColor=#f5f5f5;strokeColor=#666666;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="30" y="65" width="250" height="310" as="geometry"/>
+        </mxCell>
+        <mxCell id="r_login" value="&lt;b&gt;/login&lt;/b&gt;&lt;br/&gt;&lt;font face=&quot;Courier New&quot;&gt;Login.exe&lt;/font&gt;&lt;br/&gt;E-mail/Senha + Google OAuth" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=11;" vertex="1" parent="grp_pub">
+          <mxGeometry x="25" y="65" width="200" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="r_cad" value="&lt;b&gt;/cadastro&lt;/b&gt;&lt;br/&gt;&lt;font face=&quot;Courier New&quot;&gt;Cadastro.exe&lt;/font&gt;&lt;br/&gt;Nome, E-mail, Senha + Google" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=11;" vertex="1" parent="grp_pub">
+          <mxGeometry x="25" y="195" width="200" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_pub" value="alterna" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;startArrow=classic;endArrow=classic;strokeColor=#666666;" edge="1" parent="grp_pub" source="r_login" target="r_cad">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="box_mw" value="&lt;b&gt;Middleware Edge&lt;/b&gt;&lt;br/&gt;JWT HttpOnly (jose)&lt;br/&gt;Bloqueia não logados" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="80" y="425" width="150" height="105" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="box_resp" value="&lt;b&gt;Diretriz de Responsividade&lt;/b&gt;&lt;hr/&gt;• &lt;b&gt;Desktop:&lt;/b&gt; &amp;lt;FileTreeSidebar&amp;gt; fixa à esquerda + área principal com abas.&lt;br/&gt;&lt;br/&gt;• &lt;b&gt;Tablet / Mobile:&lt;/b&gt; Árvore vira &lt;i&gt;drawer&lt;/i&gt; acionado pelo botão &lt;b&gt;&quot;Explorar&quot;&lt;/b&gt; na toolbar.&lt;br/&gt;&lt;br/&gt;• &lt;b&gt;Profundidade fixa:&lt;/b&gt;&lt;br/&gt;Raiz → Projeto → Tarefas / Participantes / Relatórios (sem subtarefas)." style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="30" y="575" width="250" height="260" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="grp_app" value="&lt;b&gt;Área Autenticada — src/app/(app)/ · Shell Win98 Fixo&lt;/b&gt;&lt;br/&gt;Barra de Título + Toolbar + &amp;lt;AddressBar&amp;gt; + &amp;lt;FileTreeSidebar&amp;gt; + &amp;lt;StatusBar&amp;gt;" style="swimlane;whiteSpace=wrap;html=1;startSize=44;fillColor=#dae8fc;strokeColor=#6c8ebf;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="330" y="65" width="910" height="770" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="r_home" value="&lt;b&gt;/&lt;/b&gt; (Módulo 1)&lt;br/&gt;&lt;font face=&quot;Courier New&quot;&gt;C:\PastaPro98\Meu Computador\&lt;/font&gt;&lt;br/&gt;Dashboard Home: 5 Indicadores + Projetos Recentes" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="grp_app">
+          <mxGeometry x="40" y="70" width="380" height="80" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="r_rel_g" value="&lt;b&gt;/relatorios&lt;/b&gt; (Módulo 6)&lt;br/&gt;&lt;font face=&quot;Courier New&quot;&gt;C:\PastaPro98\Relatorios_Gerais.exe&lt;/font&gt;&lt;br/&gt;Gráficos consolidados de todos os projetos do usuário" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="grp_app">
+          <mxGeometry x="490" y="70" width="380" height="80" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="r_projs" value="&lt;b&gt;/projetos&lt;/b&gt; (Módulo 2)&lt;br/&gt;&lt;font face=&quot;Courier New&quot;&gt;C:\PastaPro98\Meus Projetos\&lt;/font&gt;&lt;br/&gt;Listagem com papel (ADMIN/MEMBRO) + Modal [+ Nova Pasta]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="grp_app">
+          <mxGeometry x="255" y="195" width="400" height="75" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="r_proj_id" value="&lt;b&gt;/projetos/[id]&lt;/b&gt; (Módulo 2)&lt;br/&gt;&lt;font face=&quot;Courier New&quot;&gt;...\Meus Projetos\&amp;lt;Projeto&amp;gt;\&lt;/font&gt;&lt;br/&gt;Visão Geral: Descrição, Admin, Datas, Progresso %, Editar/Excluir (ADMIN)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="grp_app">
+          <mxGeometry x="225" y="315" width="460" height="80" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="r_part" value="&lt;b&gt;/projetos/[id]/participantes&lt;/b&gt;&lt;br/&gt;(Módulo 3)&lt;br/&gt;&lt;font face=&quot;Courier New&quot;&gt;...\Participantes.sys&lt;/font&gt;&lt;br/&gt;Equipe, adicionar por e-mail,&lt;br/&gt;papéis (ADMIN) e tarefas/membro" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="grp_app">
+          <mxGeometry x="35" y="455" width="250" height="105" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="r_tar" value="&lt;b&gt;/projetos/[id]/tarefas&lt;/b&gt;&lt;br/&gt;(Módulo 4)&lt;br/&gt;&lt;font face=&quot;Courier New&quot;&gt;...\Tarefas\&lt;/font&gt;&lt;br/&gt;Lista com filtros ↔ &lt;b&gt;Kanban&lt;/b&gt;&lt;br/&gt;+ Modal [+ Nova Tarefa]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="grp_app">
+          <mxGeometry x="330" y="455" width="250" height="105" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="r_rel_p" value="&lt;b&gt;/projetos/[id]/relatorios&lt;/b&gt;&lt;br/&gt;(Módulo 6)&lt;br/&gt;&lt;font face=&quot;Courier New&quot;&gt;...\Relatorios.exe&lt;/font&gt;&lt;br/&gt;Gráficos reais filtrados&lt;br/&gt;para este projeto" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="grp_app">
+          <mxGeometry x="625" y="455" width="250" height="105" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="r_tar_id" value="&lt;b&gt;/projetos/[id]/tarefas/[tarefaId]&lt;/b&gt; (Módulos 4 e 5)&lt;br/&gt;&lt;font face=&quot;Courier New&quot;&gt;...\Tarefas\&amp;lt;tarefa&amp;gt;.tsk&lt;/font&gt;&lt;br/&gt;Detalhes, Responsáveis N:N, Comentários (cronológicos) e Histórico Automático" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="grp_app">
+          <mxGeometry x="215" y="630" width="480" height="90" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e_h_rg" value="árvore" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;" edge="1" parent="grp_app" source="r_home" target="r_rel_g"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_h_p" value="abre pasta" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;" edge="1" parent="grp_app" source="r_home" target="r_projs"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_p_pid" value="seleciona projeto" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;" edge="1" parent="grp_app" source="r_projs" target="r_proj_id"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_pid_part" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;" edge="1" parent="grp_app" source="r_proj_id" target="r_part"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_pid_tar" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;" edge="1" parent="grp_app" source="r_proj_id" target="r_tar"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_pid_rel" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;" edge="1" parent="grp_app" source="r_proj_id" target="r_rel_p"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_tar_tid" value="abre arquivo .tsk" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;" edge="1" parent="grp_app" source="r_tar" target="r_tar_id"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <mxCell id="e_auth_mw" value="Login / OAuth OK" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2b7a78;strokeWidth=1.6;" edge="1" parent="1" source="grp_pub" target="box_mw"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_mw_app" value="JWT Válido" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2b7a78;strokeWidth=1.6;" edge="1" parent="1" source="box_mw" target="grp_app"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

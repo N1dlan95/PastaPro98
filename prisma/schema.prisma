@@ -1,0 +1,165 @@
+// PastaPro98 — Schema Prisma ORM (PostgreSQL)
+// Espelho fiel de docs/diagramas/02-dados/der-dominio.drawio
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================================================
+// ENUMS
+// ============================================================================
+
+enum StatusProjeto {
+  PLANEJAMENTO
+  EM_ANDAMENTO
+  CONCLUIDO
+  CANCELADO
+}
+
+enum PapelMembro {
+  ADMINISTRADOR
+  MEMBRO
+}
+
+enum PrioridadeTarefa {
+  BAIXA
+  MEDIA
+  ALTA
+}
+
+enum StatusTarefa {
+  PENDENTE
+  EM_ANDAMENTO
+  CONCLUIDA
+}
+
+enum TipoOperacaoHistorico {
+  CRIACAO
+  STATUS
+  PRIORIDADE
+  PRAZO
+  RESPONSAVEIS
+  EDICAO
+}
+
+// ============================================================================
+// ENTIDADES
+// ============================================================================
+
+model Usuario {
+  id           String   @id @default(uuid())
+  nome         String
+  email        String   @unique
+  senhaHash    String?  // Opcional para contas criadas via Google OAuth 2.0
+  googleId     String?  @unique
+  criadoEm     DateTime @default(now())
+  atualizadoEm DateTime @updatedAt
+
+  // Relacionamentos
+  projetos         MembroProjeto[]
+  tarefasAtribuidas ResponsavelTarefa[]
+  comentarios      Comentario[]
+  historicos       HistoricoTarefa[]
+
+  @@map("usuarios")
+}
+
+model Projeto {
+  id              String        @id @default(uuid())
+  nome            String
+  descricao       String?
+  dataInicio      DateTime      @default(now())
+  dataPrevistaFim DateTime?
+  status          StatusProjeto @default(PLANEJAMENTO)
+  criadoEm        DateTime      @default(now())
+  atualizadoEm    DateTime      @updatedAt
+
+  // Relacionamentos
+  membros MembroProjeto[]
+  tarefas Tarefa[]
+
+  @@map("projetos")
+}
+
+// Tabela associativa N:N (Usuario <-> Projeto) com papel e chave composta
+model MembroProjeto {
+  projetoId    String
+  usuarioId    String
+  papel        PapelMembro @default(MEMBRO)
+  adicionadoEm DateTime    @default(now())
+
+  projeto Projeto @relation(fields: [projetoId], references: [id], onDelete: Cascade)
+  usuario Usuario @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+
+  @@id([projetoId, usuarioId])
+  @@map("membros_projeto")
+}
+
+model Tarefa {
+  id           String           @id @default(uuid())
+  projetoId    String
+  titulo       String
+  descricao    String?
+  prioridade   PrioridadeTarefa @default(MEDIA)
+  status       StatusTarefa     @default(PENDENTE)
+  dataCriacao  DateTime         @default(now())
+  prazo        DateTime
+  atualizadoEm DateTime         @updatedAt
+
+  // Relacionamentos
+  projeto      Projeto             @relation(fields: [projetoId], references: [id], onDelete: Cascade)
+  responsaveis ResponsavelTarefa[]
+  comentarios  Comentario[]
+  historicos   HistoricoTarefa[]
+
+  @@map("tarefas")
+}
+
+// Tabela associativa N:N (Usuario <-> Tarefa) com chave composta
+model ResponsavelTarefa {
+  tarefaId    String
+  usuarioId   String
+  atribuidoEm DateTime @default(now())
+
+  tarefa  Tarefa  @relation(fields: [tarefaId], references: [id], onDelete: Cascade)
+  usuario Usuario @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+
+  @@id([tarefaId, usuarioId])
+  @@map("responsaveis_tarefa")
+}
+
+model Comentario {
+  id           String   @id @default(uuid())
+  tarefaId     String
+  autorId      String
+  conteudo     String
+  criadoEm     DateTime @default(now())
+  atualizadoEm DateTime @updatedAt
+
+  // Relacionamentos
+  tarefa Tarefa  @relation(fields: [tarefaId], references: [id], onDelete: Cascade)
+  autor  Usuario @relation(fields: [autorId], references: [id], onDelete: Cascade)
+
+  @@map("comentarios")
+}
+
+model HistoricoTarefa {
+  id            String                @id @default(uuid())
+  tarefaId      String
+  usuarioId     String
+  tipoOperacao  TipoOperacaoHistorico
+  valorAnterior String?
+  valorNovo     String?
+  criadoEm      DateTime              @default(now())
+
+  // Relacionamentos
+  tarefa  Tarefa  @relation(fields: [tarefaId], references: [id], onDelete: Cascade)
+  usuario Usuario @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+
+  @@map("historicos_tarefa")
+}

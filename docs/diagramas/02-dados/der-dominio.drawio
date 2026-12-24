@@ -1,0 +1,234 @@
+<mxfile host="app.diagrams.net" agent="PastaPro98">
+  <diagram id="der-pastapro98" name="DER - PastaPro98">
+    <mxGraphModel dx="1420" dy="960" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1280" pageHeight="960" math="0" shadow="0" adaptiveColors="auto">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="title" value="PastaPro98 — Diagrama Entidade-Relacionamento (DER)" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=18;fontStyle=1;fontColor=#1a1a1a;" vertex="1" parent="1">
+          <mxGeometry x="60" y="10" width="600" height="30" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="ent_usuario" value="&lt;b&gt;Usuario&lt;/b&gt;" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="60" y="60" width="260" height="216" as="geometry"/>
+        </mxCell>
+        <mxCell id="u_1" value="PK  id : UUID" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontStyle=1;html=1;" vertex="1" parent="ent_usuario">
+          <mxGeometry y="30" width="260" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="u_2" value="      nome : VARCHAR" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" vertex="1" parent="ent_usuario">
+          <mxGeometry y="56" width="260" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="u_3" value="UK  email : VARCHAR (UNIQUE)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" vertex="1" parent="ent_usuario">
+          <mxGeometry y="82" width="260" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="u_4" value="      senhaHash : VARCHAR (nullable)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" vertex="1" parent="ent_usuario">
+          <mxGeometry y="108" width="260" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="u_google" value="UK  googleId : VARCHAR (nullable)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" vertex="1" parent="ent_usuario">
+          <mxGeometry y="134" width="260" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="u_5" value="      criadoEm : TIMESTAMP" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" vertex="1" parent="ent_usuario">
+          <mxGeometry y="160" width="260" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="u_6" value="      atualizadoEm : TIMESTAMP" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" vertex="1" parent="ent_usuario">
+          <mxGeometry y="186" width="260" height="30" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="ent_membro" value="&lt;b&gt;MembroProjeto&lt;/b&gt; (N:N)" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="450" y="70" width="290" height="140" as="geometry"/>
+        </mxCell>
+        <mxCell id="mp_1" value="PK,FK  projetoId : UUID (CASCADE)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontStyle=1;html=1;" vertex="1" parent="ent_membro">
+          <mxGeometry y="30" width="290" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="mp_2" value="PK,FK  usuarioId : UUID (CASCADE)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontStyle=1;html=1;" vertex="1" parent="ent_membro">
+          <mxGeometry y="56" width="290" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="mp_3" value="          papel : PapelMembro" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" vertex="1" parent="ent_membro">
+          <mxGeometry y="82" width="290" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="mp_4" value="          adicionadoEm : TIMESTAMP" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" vertex="1" parent="ent_membro">
+          <mxGeometry y="108" width="290" height="32" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="ent_projeto" value="&lt;b&gt;Projeto&lt;/b&gt;" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="880" y="60" width="290" height="240" as="geometry"/>
+        </mxCell>
+        <mxCell id="p_1" value="PK  id : UUID" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontStyle=1;html=1;" vertex="1" parent="ent_projeto">
+          <mxGeometry y="30" width="290" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="p_2" value="      nome : VARCHAR" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" vertex="1" parent="ent_projeto">
+          <mxGeometry y="56" width="290" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="p_3" value="      descricao : TEXT (nullable)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" vertex="1" parent="ent_projeto">
+          <mxGeometry y="82" width="290" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="p_4" value="      dataInicio : TIMESTAMP" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" vertex="1" parent="ent_projeto">
+          <mxGeometry y="108" width="290" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="p_5" value="      dataPrevistaFim : TIMESTAMP (nullable)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" vertex="1" parent="ent_projeto">
+          <mxGeometry y="134" width="290" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="p_6" value="      status : StatusProjeto" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" vertex="1" parent="ent_projeto">
+          <mxGeometry y="160" width="290" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="p_7" value="      criadoEm : TIMESTAMP" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" vertex="1" parent="ent_projeto">
+          <mxGeometry y="186" width="290" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="p_8" value="      atualizadoEm : TIMESTAMP (recentes)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" vertex="1" parent="ent_projeto">
+          <mxGeometry y="212" width="290" height="28" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="ent_resp" value="&lt;b&gt;ResponsavelTarefa&lt;/b&gt; (N:N)" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="60" y="380" width="270" height="114" as="geometry"/>
+        </mxCell>
+        <mxCell id="rt_1" value="PK,FK  tarefaId : UUID (CASCADE)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontStyle=1;html=1;" vertex="1" parent="ent_resp">
+          <mxGeometry y="30" width="270" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="rt_2" value="PK,FK  usuarioId : UUID (CASCADE)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontStyle=1;html=1;" vertex="1" parent="ent_resp">
+          <mxGeometry y="56" width="270" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="rt_3" value="          atribuidoEm : TIMESTAMP" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" vertex="1" parent="ent_resp">
+          <mxGeometry y="82" width="270" height="32" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="ent_tarefa" value="&lt;b&gt;Tarefa&lt;/b&gt;" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="450" y="340" width="290" height="266" as="geometry"/>
+        </mxCell>
+        <mxCell id="t_1" value="PK  id : UUID" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontStyle=1;html=1;" vertex="1" parent="ent_tarefa">
+          <mxGeometry y="30" width="290" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="t_2" value="FK  projetoId : UUID (CASCADE)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontStyle=1;html=1;" vertex="1" parent="ent_tarefa">
+          <mxGeometry y="56" width="290" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="t_3" value="      titulo : VARCHAR" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" vertex="1" parent="ent_tarefa">
+          <mxGeometry y="82" width="290" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="t_4" value="      descricao : TEXT (nullable)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" vertex="1" parent="ent_tarefa">
+          <mxGeometry y="108" width="290" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="t_5" value="      prioridade : PrioridadeTarefa" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" vertex="1" parent="ent_tarefa">
+          <mxGeometry y="134" width="290" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="t_6" value="      status : StatusTarefa" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" vertex="1" parent="ent_tarefa">
+          <mxGeometry y="160" width="290" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="t_7" value="      dataCriacao : TIMESTAMP" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" vertex="1" parent="ent_tarefa">
+          <mxGeometry y="186" width="290" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="t_8" value="      prazo : TIMESTAMP (&gt;= dataCriacao)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" vertex="1" parent="ent_tarefa">
+          <mxGeometry y="212" width="290" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="t_9" value="      atualizadoEm : TIMESTAMP" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" vertex="1" parent="ent_tarefa">
+          <mxGeometry y="238" width="290" height="28" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="ent_comentario" value="&lt;b&gt;Comentario&lt;/b&gt;" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="60" y="680" width="280" height="190" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_1" value="PK  id : UUID" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontStyle=1;html=1;" vertex="1" parent="ent_comentario">
+          <mxGeometry y="30" width="280" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_2" value="FK  tarefaId : UUID (CASCADE)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontStyle=1;html=1;" vertex="1" parent="ent_comentario">
+          <mxGeometry y="56" width="280" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_3" value="FK  autorId : UUID" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontStyle=1;html=1;" vertex="1" parent="ent_comentario">
+          <mxGeometry y="82" width="280" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_4" value="      conteudo : TEXT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" vertex="1" parent="ent_comentario">
+          <mxGeometry y="108" width="280" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_5" value="      criadoEm : TIMESTAMP" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" vertex="1" parent="ent_comentario">
+          <mxGeometry y="134" width="280" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_6" value="      atualizadoEm : TIMESTAMP" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" vertex="1" parent="ent_comentario">
+          <mxGeometry y="160" width="280" height="30" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="ent_historico" value="&lt;b&gt;HistoricoTarefa&lt;/b&gt;" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="450" y="680" width="310" height="216" as="geometry"/>
+        </mxCell>
+        <mxCell id="h_1" value="PK  id : UUID" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontStyle=1;html=1;" vertex="1" parent="ent_historico">
+          <mxGeometry y="30" width="310" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="h_2" value="FK  tarefaId : UUID (CASCADE)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontStyle=1;html=1;" vertex="1" parent="ent_historico">
+          <mxGeometry y="56" width="310" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="h_3" value="FK  usuarioId : UUID" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontStyle=1;html=1;" vertex="1" parent="ent_historico">
+          <mxGeometry y="82" width="310" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="h_4" value="      tipoOperacao : TipoOperacaoHistorico" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" vertex="1" parent="ent_historico">
+          <mxGeometry y="108" width="310" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="h_5" value="      valorAnterior : TEXT (nullable)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" vertex="1" parent="ent_historico">
+          <mxGeometry y="134" width="310" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="h_6" value="      valorNovo : TEXT (nullable)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" vertex="1" parent="ent_historico">
+          <mxGeometry y="160" width="310" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="h_7" value="      criadoEm : TIMESTAMP" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" vertex="1" parent="ent_historico">
+          <mxGeometry y="186" width="310" height="30" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="box_enums" value="&lt;b&gt;Enums &amp;amp; Regras de Integridade&lt;/b&gt;&lt;hr/&gt;&lt;b&gt;StatusProjeto:&lt;/b&gt; PLANEJAMENTO | EM_ANDAMENTO | CONCLUIDO | CANCELADO&lt;br/&gt;&lt;b&gt;PapelMembro:&lt;/b&gt; ADMINISTRADOR | MEMBRO&lt;br/&gt;&lt;b&gt;PrioridadeTarefa:&lt;/b&gt; BAIXA | MEDIA | ALTA&lt;br/&gt;&lt;b&gt;StatusTarefa:&lt;/b&gt; PENDENTE | EM_ANDAMENTO | CONCLUIDA&lt;br/&gt;&lt;b&gt;TipoOperacaoHistorico:&lt;/b&gt; CRIACAO | STATUS | PRIORIDADE | PRAZO | RESPONSAVEIS | EDICAO&lt;hr/&gt;&lt;b&gt;Legenda de Cores:&lt;/b&gt;&lt;br/&gt;• Azul: Entidades principais&lt;br/&gt;• Roxo: Associativas N:N (PK composta)&lt;br/&gt;• Verde: Interação e auditoria automática" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="860" y="380" width="340" height="260" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="rel_u_mp" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1" source="ent_usuario" target="ent_membro">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="rel_p_mp" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startFill=0;endArrow=ERoneToMany;endFill=0;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1" source="ent_projeto" target="ent_membro">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="rel_p_t" value="1 : N (possui)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1" source="ent_projeto" target="ent_tarefa">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="950" y="320"/>
+              <mxPoint x="650" y="320"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="rel_u_rt" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1" source="ent_usuario" target="ent_resp">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="rel_t_rt" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1" source="ent_tarefa" target="ent_resp">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="rel_t_c" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1" source="ent_tarefa" target="ent_comentario">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="490" y="640"/>
+              <mxPoint x="250" y="640"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="rel_u_c" value="1 : N (autor)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeColor=#666666;strokeWidth=1.2;dashed=1;" edge="1" parent="1" source="ent_usuario" target="ent_comentario">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="25" y="155"/>
+              <mxPoint x="25" y="775"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="rel_t_h" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1" source="ent_tarefa" target="ent_historico">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="rel_u_h" value="1 : N (responsável pela alteração)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeColor=#666666;strokeWidth=1.2;dashed=1;" edge="1" parent="1" source="ent_usuario" target="ent_historico">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="370" y="210"/>
+              <mxPoint x="370" y="740"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

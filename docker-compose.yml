@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: pastapro98_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: pastapro98
+      POSTGRES_PASSWORD: pastapro98_dev
+      POSTGRES_DB: pastapro98
+    ports:
+      - "5432:5432"
+    volumes:
+      - pastapro98_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pastapro98 -d pastapro98"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pastapro98_pgdata:

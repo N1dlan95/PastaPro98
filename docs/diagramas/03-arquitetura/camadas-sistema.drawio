@@ -1,0 +1,114 @@
+<mxfile host="app.diagrams.net" agent="PastaPro98">
+  <diagram id="arquitetura-camadas" name="Arquitetura em Camadas - PastaPro98">
+    <mxGraphModel dx="1280" dy="960" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="920" math="0" shadow="0" adaptiveColors="auto">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="title" value="PastaPro98 — Arquitetura em Camadas (Next.js App Router + Prisma + PostgreSQL)" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=17;fontStyle=1;fontColor=#1a1a1a;" vertex="1" parent="1">
+          <mxGeometry x="40" y="15" width="840" height="30" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="layer_ui" value="&lt;b&gt;1. Camada de Apresentação — Frontend (Browser / React + Win98)&lt;/b&gt;" style="swimlane;whiteSpace=wrap;html=1;startSize=28;fillColor=#dae8fc;strokeColor=#6c8ebf;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="60" width="760" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="ui_pages" value="&lt;b&gt;Páginas Next.js&lt;/b&gt;&lt;br/&gt;src/app/(auth)/ (Login, Cadastro)&lt;br/&gt;src/app/(app)/ (Dashboard, Projetos, Kanban, Relatórios)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="layer_ui">
+          <mxGeometry x="20" y="40" width="240" height="66" as="geometry"/>
+        </mxCell>
+        <mxCell id="ui_comp" value="&lt;b&gt;Componentes Win98 / IDE&lt;/b&gt;&lt;br/&gt;WinWindow, WinButton, WinInput,&lt;br/&gt;FileTreeSidebar, AddressBar, StatusBar" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="layer_ui">
+          <mxGeometry x="280" y="40" width="230" height="66" as="geometry"/>
+        </mxCell>
+        <mxCell id="ui_hooks" value="&lt;b&gt;Estado &amp;amp; Estilo&lt;/b&gt;&lt;br/&gt;Hooks: useState + useEffect&lt;br/&gt;src/styles/win98.css + CSS Modules" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="layer_ui">
+          <mxGeometry x="530" y="40" width="210" height="66" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="layer_edge" value="&lt;b&gt;2. Camada de Borda / Proteção de Rotas (Edge Runtime)&lt;/b&gt;" style="swimlane;whiteSpace=wrap;html=1;startSize=28;fillColor=#fff2cc;strokeColor=#d6b656;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="210" width="760" height="96" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_mw" value="&lt;b&gt;src/middleware.js&lt;/b&gt; — Intercepta rotas privadas, lê cookie HttpOnly e valida assinatura JWT (HS256 via jose).&lt;br/&gt;Se inválido ou ausente: redireciona páginas para /login (ou retorna HTTP 401 na API)." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="layer_edge">
+          <mxGeometry x="20" y="38" width="720" height="46" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="layer_api" value="&lt;b&gt;3. Camada de Rotas HTTP — Route Handlers (Node.js · src/app/api/)&lt;/b&gt;" style="swimlane;whiteSpace=wrap;html=1;startSize=28;fillColor=#e1d5e7;strokeColor=#9673a6;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="336" width="760" height="116" as="geometry"/>
+        </mxCell>
+        <mxCell id="api_auth" value="&lt;b&gt;/api/auth/*&lt;/b&gt;&lt;br/&gt;/api/dashboard" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="layer_api">
+          <mxGeometry x="20" y="42" width="130" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="api_proj" value="&lt;b&gt;/api/projetos/*&lt;/b&gt;&lt;br/&gt;.../membros/*" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="layer_api">
+          <mxGeometry x="168" y="42" width="135" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="api_tar" value="&lt;b&gt;/api/tarefas/*&lt;/b&gt;&lt;br/&gt;Filtros + Kanban" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="layer_api">
+          <mxGeometry x="321" y="42" width="135" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="api_com" value="&lt;b&gt;/api/comentarios/*&lt;/b&gt;&lt;br/&gt;.../historico" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="layer_api">
+          <mxGeometry x="474" y="42" width="135" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="api_rel" value="&lt;b&gt;/api/relatorios&lt;/b&gt;&lt;br/&gt;Indicadores Reais" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="layer_api">
+          <mxGeometry x="627" y="42" width="113" height="58" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="layer_srv" value="&lt;b&gt;4. Camada de Regras de Negócio — Services (src/services/)&lt;/b&gt;" style="swimlane;whiteSpace=wrap;html=1;startSize=28;fillColor=#d5e8d4;strokeColor=#82b366;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="482" width="760" height="136" as="geometry"/>
+        </mxCell>
+        <mxCell id="srv_1" value="&lt;b&gt;authService.js&lt;/b&gt;&lt;br/&gt;Hash bcryptjs, login e indicadores Home" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;fontSize=11;" vertex="1" parent="layer_srv">
+          <mxGeometry x="20" y="40" width="170" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="srv_2" value="&lt;b&gt;projetoService.js&lt;/b&gt;&lt;br/&gt;&lt;b&gt;membroService.js&lt;/b&gt;&lt;br/&gt;Papéis Admin/Membro, único admin, duplicidade" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;fontSize=11;" vertex="1" parent="layer_srv">
+          <mxGeometry x="205" y="40" width="175" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="srv_3" value="&lt;b&gt;tarefaService.js&lt;/b&gt;&lt;br/&gt;Prazo &gt;= criação, resp. N:N, exclusão só Admin, $transaction + histórico" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;fontSize=11;" vertex="1" parent="layer_srv">
+          <mxGeometry x="395" y="40" width="175" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="srv_4" value="&lt;b&gt;comentarioService.js&lt;/b&gt;&lt;br/&gt;&lt;b&gt;historicoService.js&lt;/b&gt;&lt;br/&gt;&lt;b&gt;relatorioService.js&lt;/b&gt;&lt;br/&gt;Autoria e métricas SQL" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;fontSize=11;" vertex="1" parent="layer_srv">
+          <mxGeometry x="585" y="40" width="155" height="80" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="layer_db" value="&lt;b&gt;5. Camada de Persistência — ORM &amp;amp; Banco Relacional&lt;/b&gt;" style="swimlane;whiteSpace=wrap;html=1;startSize=28;fillColor=#f5f5f5;strokeColor=#666666;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="648" width="760" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="db_prisma" value="&lt;b&gt;Prisma ORM (@prisma/client)&lt;/b&gt;&lt;br/&gt;src/lib/prisma.js (Singleton)&lt;br/&gt;prisma/schema.prisma + migrations/ + seed.js" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=11;" vertex="1" parent="layer_db">
+          <mxGeometry x="20" y="40" width="320" height="64" as="geometry"/>
+        </mxCell>
+        <mxCell id="db_pg" value="&lt;b&gt;PostgreSQL 16&lt;/b&gt;&lt;br/&gt;Docker Compose (pastapro98_db)&lt;br/&gt;7 tabelas + PK compostas + CASCADE" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="layer_db">
+          <mxGeometry x="450" y="34" width="270" height="76" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="box_lib" value="&lt;b&gt;Infra Compartilhada (src/lib/)&lt;/b&gt;" style="swimlane;whiteSpace=wrap;html=1;startSize=28;fillColor=#f5f5f5;strokeColor=#666666;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="850" y="210" width="290" height="390" as="geometry"/>
+        </mxCell>
+        <mxCell id="lib_auth" value="&lt;b&gt;src/lib/auth.js&lt;/b&gt;&lt;br/&gt;• criarToken() / verificarToken() (jose)&lt;br/&gt;• Cookie HttpOnly (SameSite=Lax)&lt;br/&gt;• requireAuth(req) para APIs" style="rounded=1;whiteSpace=wrap;html=1;align=left;spacingLeft=8;fillColor=#ffffff;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="box_lib">
+          <mxGeometry x="15" y="42" width="260" height="86" as="geometry"/>
+        </mxCell>
+        <mxCell id="lib_err" value="&lt;b&gt;src/lib/errors.js&lt;/b&gt;&lt;br/&gt;• Classe AppError(mensagem, status)&lt;br/&gt;• Resposta padrão: { erro: &quot;...&quot; }&lt;br/&gt;• HTTP 400 / 401 / 403 / 404 / 409" style="rounded=1;whiteSpace=wrap;html=1;align=left;spacingLeft=8;fillColor=#ffffff;strokeColor=#b85450;fontSize=11;" vertex="1" parent="box_lib">
+          <mxGeometry x="15" y="144" width="260" height="86" as="geometry"/>
+        </mxCell>
+        <mxCell id="lib_sec" value="&lt;b&gt;Regra Arquitetural Obrigatória&lt;/b&gt;&lt;br/&gt;• Componentes React nunca chamam Prisma.&lt;br/&gt;• Route Handlers não guardam regra de negócio.&lt;br/&gt;• Toda autorização é validada no servidor." style="rounded=1;whiteSpace=wrap;html=1;align=left;spacingLeft=8;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" vertex="1" parent="box_lib">
+          <mxGeometry x="15" y="246" width="260" height="120" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="arr_1_2" value="HTTP / fetch + Cookie" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.8;strokeColor=#333333;" edge="1" parent="1" source="layer_ui" target="layer_edge">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="arr_2_3" value="Requisição autorizada" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.8;strokeColor=#333333;" edge="1" parent="1" source="layer_edge" target="layer_api">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="arr_3_4" value="Delega operação" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.8;strokeColor=#333333;" edge="1" parent="1" source="layer_api" target="layer_srv">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="arr_4_5" value="Queries / $transaction" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.8;strokeColor=#333333;" edge="1" parent="1" source="layer_srv" target="layer_db">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="arr_prisma_pg" value="SQL (TCP 5432)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.8;strokeColor=#333333;" edge="1" parent="layer_db" source="db_prisma" target="db_pg">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="arr_edge_lib" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;strokeColor=#666666;" edge="1" parent="1" source="layer_edge" target="lib_auth">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="arr_api_lib" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;strokeColor=#666666;" edge="1" parent="1" source="layer_api" target="lib_err">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
